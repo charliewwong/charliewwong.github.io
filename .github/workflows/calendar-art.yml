@@ -1,0 +1,34 @@
+name: Build calendar frame art
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["calendar/art_src/**", "calendar/art.csv", "calendar/build.py"]
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python calendar/build.py
+      - name: Commit the built files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add calendar/bin calendar/png calendar/art.tsv calendar/art.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Build calendar art"
+          git push
+          # pushes made by a workflow do not rebuild Pages by themselves
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

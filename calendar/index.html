@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Frame art · Charlie Wong</title>
+<link rel="icon" href="../favicon-48.png" type="image/png" sizes="48x48">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .wall{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;padding-block:1rem 3rem}
+  figure{margin:0}
+  .bezel{padding:12px;background:#2b251c;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  /* half-size copy of the 480x800 layout in the firmware's layout.h */
+  .screen{position:relative;width:240px;height:400px;background:#fff;color:#000;overflow:hidden;
+          font:11.5px/1.2 var(--text);font-weight:500}
+  .screen div,.screen img{position:absolute;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .art{left:0;top:0;width:240px;height:200px;image-rendering:pixelated}
+  .ttl2{left:12px;right:12px;top:204px;text-align:center;font:italic 600 17px/1.2 var(--display)}
+  .screen .desc2{left:12px;right:12px;top:223px;height:23px;text-align:center;white-space:normal;font-size:10px;line-height:11.5px}
+  .rule{left:12px;right:12px;height:1px;background:#000}
+  .num{left:12px;top:247px;font:600 56px/1 var(--text)}
+  .wk{left:92px;top:256px;font:700 22px/1 var(--display)}
+  .mo{left:92px;top:282px}
+  .ev{left:12px;right:12px}
+  .ev span{display:inline-block;width:42px}
+  figcaption{margin-top:.5rem;text-align:center;font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <a class="name" href="../">Charlie Wong</a>
+</header>
+<main>
+  <h2>Pictures in rotation on the calendar frame</h2>
+  <p>Each day the frame picks one of these. The date and events shown here are examples.</p>
+  <div class="wall" id="wall"></div>
+</main>
+<script>
+const wall = document.getElementById("wall");
+const now = new Date();
+const add = (parent, tag, cls, text) => {
+  const el = parent.appendChild(document.createElement(tag));
+  if (cls) el.className = cls;
+  if (text !== undefined) el.textContent = text;
+  return el;
+};
+fetch("art.json", {cache: "no-cache"}).then(r => r.json()).then(items => {
+  for (const item of items) {
+    const fig = add(wall, "figure");
+    const screen = add(add(fig, "div", "bezel"), "div", "screen");
+    const img = add(screen, "img", "art");
+    img.src = "png/" + item.id + ".png";
+    img.alt = item.title;
+    add(screen, "div", "ttl2", item.title);
+    add(screen, "div", "desc2", item.desc);
+    add(screen, "div", "rule").style.top = "247px";
+    add(screen, "div", "num", now.getDate());
+    add(screen, "div", "wk", now.toLocaleDateString("en-CA", {weekday: "long"}));
+    add(screen, "div", "mo", now.toLocaleDateString("en-CA", {month: "long", year: "numeric"}));
+    add(screen, "div", "rule").style.top = "303px";
+    [["all day", "Example holiday"], ["10:30", "Example meeting"], ["18:00", "Example practice"]]
+      .forEach(([time, what], i) => {
+        const row = add(screen, "div", "ev");
+        row.style.top = (309 + 15 * i) + "px";
+        add(row, "span", "", time);
+        row.append(what);
+      });
+    add(fig, "figcaption", "", item.id);
+  }
+  if (!items.length) add(wall, "p", "", "No pictures yet. Add some to art_src/ and run build.py.");
+}).catch(() => add(wall, "p", "", "Could not load art.json."));
+</script>
+</body>
+</html>
