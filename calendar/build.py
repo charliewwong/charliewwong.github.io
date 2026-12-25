@@ -133,12 +133,13 @@ def main():
         refresh_birds()
 
     (HERE / "bin").mkdir(exist_ok=True)
+    period = "this week" if DAYS == 7 else f"in the last {DAYS} days"
     rows = []
     for b in read_csv(HERE / "birds.csv"):
         with Image.open(plate_path(b["id"])) as im:
             (HERE / "bin" / f"{b['id']}.g2").write_bytes(four_greys(fit(im)))
         times = "once" if b["count"] == "1" else f"{int(b['count'])} times"
-        desc = f"{b['scientific']} · Reported {times} near {PLACE} in the last {DAYS} days"
+        desc = f"{b['scientific']} · Seen {times} {period}"   # the frame shows what follows the dot on its own
         rows.append((b["id"], b["name"], desc))
 
     used = {r[0] for r in rows}
