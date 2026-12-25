@@ -1,3 +1,40 @@
-sample-1	bin/sample-1.bin	Sample Sketch 1	A code-drawn placeholder. Replace it with your own art.
-sample-2	bin/sample-2.bin	Sample Sketch 2	A code-drawn placeholder. Replace it with your own art.
-sample-3	bin/sample-3.bin	Sample Sketch 3	A code-drawn placeholder. Replace it with your own art.
+anas-platyrhynchos	bin/anas-platyrhynchos.g2	Mallard	Anas platyrhynchos · Reported 10 times near Ancaster in the last 7 days
+cygnus-buccinator	bin/cygnus-buccinator.g2	Trumpeter Swan	Cygnus buccinator · Reported 9 times near Ancaster in the last 7 days
+cygnus-olor	bin/cygnus-olor.g2	Mute Swan	Cygnus olor · Reported 7 times near Ancaster in the last 7 days
+bucephala-albeola	bin/bucephala-albeola.g2	Bufflehead	Bucephala albeola · Reported 7 times near Ancaster in the last 7 days
+mergus-merganser	bin/mergus-merganser.g2	Common Merganser	Mergus merganser · Reported 7 times near Ancaster in the last 7 days
+lophodytes-cucullatus	bin/lophodytes-cucullatus.g2	Hooded Merganser	Lophodytes cucullatus · Reported 7 times near Ancaster in the last 7 days
+fulica-americana	bin/fulica-americana.g2	American Coot	Fulica americana · Reported 6 times near Ancaster in the last 7 days
+larus-delawarensis	bin/larus-delawarensis.g2	Ring-billed Gull	Larus delawarensis · Reported 6 times near Ancaster in the last 7 days
+bucephala-clangula	bin/bucephala-clangula.g2	Common Goldeneye	Bucephala clangula · Reported 6 times near Ancaster in the last 7 days
+mergus-serrator	bin/mergus-serrator.g2	Red-breasted Merganser	Mergus serrator · Reported 6 times near Ancaster in the last 7 days
+thryothorus-ludovicianus	bin/thryothorus-ludovicianus.g2	Carolina Wren	Thryothorus ludovicianus · Reported 5 times near Ancaster in the last 7 days
+melanerpes-carolinus	bin/melanerpes-carolinus.g2	Red-bellied Woodpecker	Melanerpes carolinus · Reported 5 times near Ancaster in the last 7 days
+anas-rubripes	bin/anas-rubripes.g2	American Black Duck	Anas rubripes · Reported 4 times near Ancaster in the last 7 days
+cardinalis-cardinalis	bin/cardinalis-cardinalis.g2	Northern Cardinal	Cardinalis cardinalis · Reported 4 times near Ancaster in the last 7 days
+spizelloides-arborea	bin/spizelloides-arborea.g2	American Tree Sparrow	Spizelloides arborea · Reported 4 times near Ancaster in the last 7 days
+dryobates-pubescens	bin/dryobates-pubescens.g2	Downy Woodpecker	Dryobates pubescens · Reported 4 times near Ancaster in the last 7 days
+buteo-jamaicensis	bin/buteo-jamaicensis.g2	Red-tailed Hawk	Buteo jamaicensis · Reported 3 times near Ancaster in the last 7 days
+haliaeetus-leucocephalus	bin/haliaeetus-leucocephalus.g2	Bald Eagle	Haliaeetus leucocephalus · Reported 3 times near Ancaster in the last 7 days
+certhia-americana	bin/certhia-americana.g2	Brown Creeper	Certhia americana · Reported 3 times near Ancaster in the last 7 days
+turdus-migratorius	bin/turdus-migratorius.g2	American Robin	Turdus migratorius · Reported 3 times near Ancaster in the last 7 days
+sitta-carolinensis	bin/sitta-carolinensis.g2	White-breasted Nuthatch	Sitta carolinensis · Reported 3 times near Ancaster in the last 7 days
+spinus-tristis	bin/spinus-tristis.g2	American Goldfinch	Spinus tristis · Reported 3 times near Ancaster in the last 7 days
+haemorhous-mexicanus	bin/haemorhous-mexicanus.g2	House Finch	Haemorhous mexicanus · Reported 3 times near Ancaster in the last 7 days
+larus-smithsonianus	bin/larus-smithsonianus.g2	American Herring Gull	Larus smithsonianus · Reported 3 times near Ancaster in the last 7 days
+zenaida-macroura	bin/zenaida-macroura.g2	Mourning Dove	Zenaida macroura · Reported 2 times near Ancaster in the last 7 days
+larus-marinus	bin/larus-marinus.g2	Great Black-backed Gull	Larus marinus · Reported 2 times near Ancaster in the last 7 days
+gavia-immer	bin/gavia-immer.g2	Common Loon	Gavia immer · Reported 2 times near Ancaster in the last 7 days
+ardea-herodias	bin/ardea-herodias.g2	Great Blue Heron	Ardea herodias · Reported 2 times near Ancaster in the last 7 days
+aythya-marila	bin/aythya-marila.g2	Greater Scaup	Aythya marila · Reported 2 times near Ancaster in the last 7 days
+aythya-valisineria	bin/aythya-valisineria.g2	Canvasback	Aythya valisineria · Reported 2 times near Ancaster in the last 7 days
+clangula-hyemalis	bin/clangula-hyemalis.g2	Long-tailed Duck	Clangula hyemalis · Reported 2 times near Ancaster in the last 7 days
+cyanocitta-cristata	bin/cyanocitta-cristata.g2	Blue Jay	Cyanocitta cristata · Reported 2 times near Ancaster in the last 7 days
+melanitta-deglandi	bin/melanitta-deglandi.g2	White-winged Scoter	Melanitta deglandi · Reported 2 times near Ancaster in the last 7 days
+poecile-atricapillus	bin/poecile-atricapillus.g2	Black-capped Chickadee	Poecile atricapillus · Reported 2 times near Ancaster in the last 7 days
+spatula-clypeata	bin/spatula-clypeata.g2	Northern Shoveler	Spatula clypeata · Reported 2 times near Ancaster in the last 7 days
+mareca-strepera	bin/mareca-strepera.g2	Gadwall	Mareca strepera · Reported 2 times near Ancaster in the last 7 days
+meleagris-gallopavo	bin/meleagris-gallopavo.g2	Wild Turkey	Meleagris gallopavo · Reported once near Ancaster in the last 7 days
+podilymbus-podiceps	bin/podilymbus-podiceps.g2	Pied-billed Grebe	Podilymbus podiceps · Reported once near Ancaster in the last 7 days
+falco-columbarius	bin/falco-columbarius.g2	Merlin	Falco columbarius · Reported once near Ancaster in the last 7 days
+aythya-americana	bin/aythya-americana.g2	Redhead	Aythya americana · Reported once near Ancaster in the last 7 days

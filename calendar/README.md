@@ -2,12 +2,13 @@
 
 Public pictures for the e-paper calendar frame. **Never put calendar data or routes here: it is all public.**
 
-## Add a picture
-1. Put the image (PNG/JPG/WebP) in `art_src/`. Black line work on a pale background reproduces best.
-2. Add a line to `art.csv`: `file,title,description,fit`. Keep the description under about 90
-   characters. `fit` is `contain` (default) or `cover`.
-3. Run `python calendar/build.py` (needs `pip install pillow`), then commit and push.
+## Local birds
+`python calendar/build.py --birds` lists the 40 birds most reported on iNaturalist within 25 km of
+Ancaster in the last 7 days that have a plate in Fugleramme, downloads the plates into `birds_cache/`
+(not committed) and builds them. The GitHub workflow does this every day. Place, radius and count are
+at the top of `build.py`.
 
-Or just push the image and `art.csv`: `.github/workflows/calendar-art.yml` runs the build for you.
+Needs `pip install pillow`.
 
-Delete the three `sample-*` pictures once you have your own. They are code-drawn placeholders.
+## Credits
+The plates' licence (CC BY-SA 4.0) requires credit: see [CREDITS.md](CREDITS.md), which the build writes.

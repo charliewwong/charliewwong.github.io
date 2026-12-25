@@ -2,9 +2,12 @@ name: Build calendar frame art
 
 on:
   workflow_dispatch:
+  schedule:
+    # daily, a few hours before the frame picks at midnight Eastern (01:17 UTC is 8 or 9 pm there)
+    - cron: "17 1 * * *"
   push:
     branches: [main]
-    paths: ["calendar/art_src/**", "calendar/art.csv", "calendar/build.py"]
+    paths: ["calendar/build.py"]
 
 permissions:
   contents: write
@@ -19,14 +22,17 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow
+      - run: python calendar/build.py --birds
+        if: github.event_name != 'push'
       - run: python calendar/build.py
+        if: github.event_name == 'push'
       - name: Commit the built files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add calendar/bin calendar/png calendar/art.tsv calendar/art.json
+          git add -A calendar/bin calendar/art.tsv calendar/birds.csv calendar/CREDITS.md
           git diff --cached --quiet && exit 0
           git commit -m "Build calendar art"
           git push

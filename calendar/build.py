@@ -1,101 +1,155 @@
 #!/usr/bin/env python3
-"""Turn the pictures in art_src/ into the files the e-paper frame downloads.
+"""Build the pictures the e-paper frame downloads.
 
     pip install pillow
-    python calendar/build.py
+    python calendar/build.py            # rebuild the pictures listed in birds.csv
+    python calendar/build.py --birds    # first refresh that list from recent sightings near you
 
-Reads   art_src/*.png|jpg|jpeg|webp  and  art.csv (file,title,description,fit)
-Writes  bin/<id>.bin   480x400, 1 bit/pixel, MSB first, 1 = white   (what the frame draws)
-        png/<id>.png   the same pixels, for the gallery page
+Writes  bin/<id>.g2    480x360, 2 bits/pixel (0 black .. 3 white), MSB first   (what the frame draws)
         art.tsv        list the frame picks from
-        art.json       list the gallery page reads
+        birds.csv      the birds behind it (with --birds)
+        CREDITS.md     who drew each plate
 """
+import argparse
 import csv
+import datetime as dt
+import io
 import json
 import re
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageOps
 
 HERE = Path(__file__).resolve().parent
-WIDTH, HEIGHT = 480, 400          # must match ART_W / ART_H in the firmware's layout.h
+WIDTH, HEIGHT = 480, 360          # must match ART_W / ART_H in the firmware's layout.h
+
+# birds seen around here
+PLACE, LAT, LON, RADIUS_KM = "Ancaster", 43.218, -79.987, 25
+DAYS, BIRDS = 7, 40
+
+PLATES = "https://raw.githubusercontent.com/arnegiacomo/fugleramme/main/assets/artwork/classic/"
+ARTISTS = {"audubon": "J. J. Audubon", "gould": "John Gould", "vonwright": "the von Wright brothers",
+           "fuertes": "L. A. Fuertes", "dresser": "H. E. Dresser", "dekay": "J. E. DeKay",
+           "keulemans": "J. G. Keulemans", "wilson": "Alexander Wilson"}
 
 
-def fit(img, mode):
-    """'contain' (default) keeps the whole picture on white; 'cover' fills the box and crops."""
+def get(url, limit=8_000_000):
+    req = urllib.request.Request(url, headers={"User-Agent": "calendar-frame/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = r.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError(f"unexpectedly large download: {url}")
+    return data
+
+
+def refresh_birds():
+    """Most-reported birds near you lately (iNaturalist) that have a plate."""
+    plates = json.loads(get(PLATES + "manifest.json"))
+    query = {"lat": LAT, "lng": LON, "radius": RADIUS_KM, "iconic_taxa": "Aves", "verifiable": "true",
+             "d1": str(dt.date.today() - dt.timedelta(days=DAYS)), "per_page": BIRDS * 2}
+    found = json.loads(get("https://api.inaturalist.org/v1/observations/species_counts?"
+                           + urllib.parse.urlencode(query)))["results"]
+    rows = []
+    for item in found:
+        taxon = item["taxon"]
+        slug = re.sub(r"[^a-z]+", "-", taxon["name"].lower()).strip("-")
+        plate = plates.get(f"birds/{slug}.webp")
+        if not plate:
+            continue
+        rows.append({"id": slug, "name": taxon.get("preferred_common_name") or taxon["name"],
+                     "scientific": taxon["name"], "count": item["count"], "artist": plate.get("source", ""),
+                     "original": plate.get("url", "")})
+        if len(rows) == BIRDS:
+            break
+    if not rows:
+        raise SystemExit("no birds found; keeping the previous list")
+    with open(HERE / "birds.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"{len(rows)} local birds listed")
+
+
+def plate_path(slug):
+    """The downloaded plate (cached, not committed)."""
+    assert re.fullmatch(r"[a-z]+(-[a-z]+)+", slug), slug
+    path = HERE / "birds_cache" / f"{slug}.webp"
+    if not path.exists():
+        path.parent.mkdir(exist_ok=True)
+        data = get(f"{PLATES}birds/{slug}.webp")
+        Image.open(io.BytesIO(data)).verify()
+        path.write_bytes(data)
+    return path
+
+
+def fit(img):
+    """The whole picture, as large as it goes, centred on white."""
     img = ImageOps.exif_transpose(img)
     if img.mode in ("RGBA", "LA", "P"):
         img = img.convert("RGBA")
         img = Image.alpha_composite(Image.new("RGBA", img.size, "white"), img)
-    img = img.convert("L")
-    if mode == "cover":
-        return ImageOps.fit(img, (WIDTH, HEIGHT), Image.LANCZOS)
-    img = ImageOps.contain(img, (WIDTH, HEIGHT), Image.LANCZOS)
+    img = ImageOps.contain(img.convert("L"), (WIDTH, HEIGHT), Image.LANCZOS)
     page = Image.new("L", (WIDTH, HEIGHT), 255)
     page.paste(img, ((WIDTH - img.width) // 2, (HEIGHT - img.height) // 2))
     return page
 
 
-def atkinson(img):
-    """Dither to black/white. Atkinson keeps paper white and line work crisp."""
-    px = [float(v) for v in img.getdata()]
-    for y in range(HEIGHT):
-        for x in range(WIDTH):
-            i = y * WIDTH + x
-            new = 255.0 if px[i] >= 128 else 0.0
-            err = (px[i] - new) / 8
-            px[i] = new
-            for dx, dy in ((1, 0), (2, 0), (-1, 1), (0, 1), (1, 1), (0, 2)):
-                if 0 <= x + dx < WIDTH and y + dy < HEIGHT:
-                    px[i + dy * WIDTH + dx] += err
-    out = Image.new("L", (WIDTH, HEIGHT))
-    out.putdata([int(v) for v in px])
-    return out.convert("1", dither=Image.NONE)
+def four_greys(page):
+    """Dither to the panel's four shades and pack them, four pixels to a byte."""
+    page = ImageOps.autocontrast(page, cutoff=1)
+    page = page.point(lambda v: 255 if v >= 232 else round(255 * (v / 255) ** 1.15))  # clean paper, firmer ink
+    palette = Image.new("P", (1, 1))
+    palette.putpalette([v for grey in (0, 85, 170, 255) for v in (grey, grey, grey)])
+    levels = page.convert("RGB").quantize(palette=palette, dither=Image.Dither.FLOYDSTEINBERG).tobytes()
+    return bytes((levels[i] << 6) | (levels[i + 1] << 4) | (levels[i + 2] << 2) | levels[i + 3]
+                 for i in range(0, len(levels), 4))
 
 
-def clean(text):
-    return " ".join((text or "").split())
+def read_csv(path):
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def write_credits():
+    lines = ["# Picture credits", "",
+             "Bird plates: digital restorations from [Fugleramme](https://github.com/arnegiacomo/fugleramme),",
+             "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changed here: resized and reduced",
+             "to four greys (shared under the same licence). Sighting counts:",
+             "[iNaturalist](https://www.inaturalist.org).", ""]
+    for b in read_csv(HERE / "birds.csv"):
+        artist = ARTISTS.get(b["artist"], b["artist"].title())
+        lines.append(f"- {b['name']}: after {artist} ([original]({b['original']}))")
+    (HERE / "CREDITS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main():
-    meta = {}
-    if (HERE / "art.csv").exists():
-        with open(HERE / "art.csv", newline="", encoding="utf-8") as f:
-            meta = {row["file"]: row for row in csv.DictReader(f)}
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--birds", action="store_true", help="refresh birds.csv from recent sightings")
+    if ap.parse_args().birds:
+        refresh_birds()
 
     (HERE / "bin").mkdir(exist_ok=True)
-    (HERE / "png").mkdir(exist_ok=True)
-    items, used = [], set()
-    for src in sorted((HERE / "art_src").iterdir()):
-        if src.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp"):
-            continue
-        art_id = re.sub(r"[^a-z0-9]+", "-", src.stem.lower()).strip("-") or "art"
-        while art_id in used:
-            art_id += "-2"
-        used.add(art_id)
-        row = meta.get(src.name, {})
-        with Image.open(src) as im:
-            page = fit(im, clean(row.get("fit")) or "contain")
-        page = ImageOps.autocontrast(page, cutoff=1).filter(ImageFilter.UnsharpMask(radius=1.2, percent=80))
-        bw = atkinson(page)
-        bw.save(HERE / "png" / f"{art_id}.png", optimize=True)
-        (HERE / "bin" / f"{art_id}.bin").write_bytes(bw.tobytes())
-        item = {"id": art_id,
-                "title": clean(row.get("title")) or src.stem.replace("-", " ").replace("_", " ").title(),
-                "desc": clean(row.get("description"))}
-        if len(item["desc"]) > 90:
-            print(f"note: {src.name}: description may be cut off on the frame (about 2 lines fit)")
-        items.append(item)
+    rows = []
+    for b in read_csv(HERE / "birds.csv"):
+        with Image.open(plate_path(b["id"])) as im:
+            (HERE / "bin" / f"{b['id']}.g2").write_bytes(four_greys(fit(im)))
+        times = "once" if b["count"] == "1" else f"{int(b['count'])} times"
+        desc = f"{b['scientific']} · Reported {times} near {PLACE} in the last {DAYS} days"
+        rows.append((b["id"], b["name"], desc))
 
-    for folder, suffix in (("bin", ".bin"), ("png", ".png")):   # drop outputs of deleted pictures
-        for f in (HERE / folder).glob("*" + suffix):
-            if f.stem not in used:
-                f.unlink()
+    used = {r[0] for r in rows}
+    for f in (HERE / "bin").glob("*.g2"):   # drop birds no longer listed
+        if f.stem not in used:
+            f.unlink()
 
-    (HERE / "art.tsv").write_text(
-        "".join(f"{i['id']}\tbin/{i['id']}.bin\t{i['title']}\t{i['desc']}\n" for i in items), encoding="utf-8")
-    (HERE / "art.json").write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"built {len(items)} picture(s)")
+    (HERE / "art.tsv").write_text("".join(f"{i}\tbin/{i}.g2\t{name}\t{desc}\n" for i, name, desc in rows),
+                                  encoding="utf-8")
+    write_credits()
+    print(f"built {len(rows)} picture(s)")
 
 
 if __name__ == "__main__":
