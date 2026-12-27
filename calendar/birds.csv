@@ -1,41 +1,41 @@
 id,name,scientific,count,artist,original
-anas-platyrhynchos,Mallard,Anas platyrhynchos,10,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVCommon_Wild_Duck.jpg
-cygnus-buccinator,Trumpeter Swan,Cygnus buccinator,9,Audubon,https://archive.org/details/birdsofamericafr06audu/page/n291/mode/1up
-cygnus-olor,Mute Swan,Cygnus olor,7,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVDomestic_Swan.jpg
-bucephala-albeola,Bufflehead,Bucephala albeola,7,Morris,https://archive.org/details/britishgamebirds00morr/page/n383/mode/1up
-mergus-merganser,Common Merganser,Mergus merganser,7,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVGoosander.jpg
-lophodytes-cucullatus,Hooded Merganser,Lophodytes cucullatus,7,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVHooded_Merganser.jpg
-fulica-americana,American Coot,Fulica americana,6,Audubon,https://www.audubon.org/art/birds-of-america/american-coot
-larus-delawarensis,Ring-billed Gull,Larus delawarensis,6,Audubon,https://commons.wikimedia.org/wiki/File:Common_American_Gull.-_Ring-billed_Gull._1._Adult._2._Young_(NYPL_b13559627-108710).tiff
-bucephala-clangula,Common Goldeneye,Bucephala clangula,6,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVGoldeneye.jpg
-mergus-serrator,Red-breasted Merganser,Mergus serrator,6,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVRed-breasted_Merganser.jpg
+anas-platyrhynchos,Mallard,Anas platyrhynchos,9,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVCommon_Wild_Duck.jpg
+cygnus-buccinator,Trumpeter Swan,Cygnus buccinator,7,Audubon,https://archive.org/details/birdsofamericafr06audu/page/n291/mode/1up
+mergus-merganser,Common Merganser,Mergus merganser,6,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVGoosander.jpg
+cygnus-olor,Mute Swan,Cygnus olor,5,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVDomestic_Swan.jpg
+bucephala-clangula,Common Goldeneye,Bucephala clangula,5,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVGoldeneye.jpg
+bucephala-albeola,Bufflehead,Bucephala albeola,5,Morris,https://archive.org/details/britishgamebirds00morr/page/n383/mode/1up
 thryothorus-ludovicianus,Carolina Wren,Thryothorus ludovicianus,5,Audubon,https://media.audubon.org/boa_illustration/plate-78-great-carolina-wren.jpg
-anas-rubripes,American Black Duck,Anas rubripes,4,Audubon,https://archive.org/details/birdsofamericafr06audu/page/n322/mode/1up
-cardinalis-cardinalis,Northern Cardinal,Cardinalis cardinalis,4,Audubon,https://media.audubon.org/boa_illustration/plate-159-cardinal-grosbeak.jpg
-melanerpes-carolinus,Red-bellied Woodpecker,Melanerpes carolinus,4,Audubon,https://media.audubon.org/boa_illustration/plate-416-hairy-woodpecker.jpg
+cardinalis-cardinalis,Northern Cardinal,Cardinalis cardinalis,5,Audubon,https://media.audubon.org/boa_illustration/plate-159-cardinal-grosbeak.jpg
+melanerpes-carolinus,Red-bellied Woodpecker,Melanerpes carolinus,5,Audubon,https://media.audubon.org/boa_illustration/plate-416-hairy-woodpecker.jpg
+fulica-americana,American Coot,Fulica americana,4,Audubon,https://www.audubon.org/art/birds-of-america/american-coot
+buteo-jamaicensis,Red-tailed Hawk,Buteo jamaicensis,4,Fuertes,https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18425065022).jpg
+mergus-serrator,Red-breasted Merganser,Mergus serrator,4,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVRed-breasted_Merganser.jpg
 spinus-tristis,American Goldfinch,Spinus tristis,4,Audubon,"https://commons.wikimedia.org/wiki/File:Robert_Havell_after_John_James_Audubon,_Yellow_Bird_or_American_Goldfinch,_1828,_NGA_32174.jpg"
-spizelloides-arborea,American Tree Sparrow,Spizelloides arborea,4,Audubon,https://commons.wikimedia.org/wiki/File:188_Tree_Sparrow.jpg
 dryobates-pubescens,Downy Woodpecker,Dryobates pubescens,4,Audubon,https://media.audubon.org/boa_illustration/plate-112-downy-woodpecker.jpg
-ardea-herodias,Great Blue Heron,Ardea herodias,3,Audubon,https://www.audubon.org/art/birds-of-america/great-blue-heron
-buteo-jamaicensis,Red-tailed Hawk,Buteo jamaicensis,3,Fuertes,https://commons.wikimedia.org/wiki/File:Annual_report_(1912)_(18425065022).jpg
+haliaeetus-leucocephalus,Bald Eagle,Haliaeetus leucocephalus,3,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIWhite-headed_Eagle.jpg
+branta-canadensis,Canada Goose,Branta canadensis,3,Morris,https://archive.org/details/britishgamebirds00morr/page/n253
+lophodytes-cucullatus,Hooded Merganser,Lophodytes cucullatus,3,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVHooded_Merganser.jpg
 certhia-americana,Brown Creeper,Certhia americana,3,Audubon,https://commons.wikimedia.org/wiki/File:415_I._Brown_Creeper_-_2._Californian_Nuthatch.jpg
 sitta-carolinensis,White-breasted Nuthatch,Sitta carolinensis,3,Audubon,https://media.audubon.org/boa_illustration/plate-152-white-breasted-black-capped-nuthatch.jpg
-larus-smithsonianus,American Herring Gull,Larus smithsonianus,3,Audubon,https://archive.org/details/birdsofamericafr07audu/page/n225/mode/1up
-meleagris-gallopavo,Wild Turkey,Meleagris gallopavo,2,Audubon,https://www.audubon.org/art/birds-of-america/wild-turkey
-zenaida-macroura,Mourning Dove,Zenaida macroura,2,Audubon,https://commons.wikimedia.org/wiki/File:Zenaida_macrouraAWP17AA.jpg
-larus-marinus,Great Black-backed Gull,Larus marinus,2,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVGreat_Black-backed_Gull.jpg
-gavia-immer,Common Loon,Gavia immer,2,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVNorthern_Diver.jpg
-haliaeetus-leucocephalus,Bald Eagle,Haliaeetus leucocephalus,2,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIWhite-headed_Eagle.jpg
+falco-columbarius,Merlin,Falco columbarius,2,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIMerlin.jpg
+ardea-herodias,Great Blue Heron,Ardea herodias,2,Audubon,https://www.audubon.org/art/birds-of-america/great-blue-heron
 aythya-marila,Greater Scaup,Aythya marila,2,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVScaup_Pochard.jpg
 aythya-valisineria,Canvasback,Aythya valisineria,2,DeKay,https://commons.wikimedia.org/wiki/File:255._The_Bastard_Broadbill_(Fuligula_rufitorques)._256._The_Canvass-back_(Fuligula_varisneria)_(NYPL_b14505696-113657).tiff
 clangula-hyemalis,Long-tailed Duck,Clangula hyemalis,2,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVLong-tailed_Duck.jpg
 cyanocitta-cristata,Blue Jay,Cyanocitta cristata,2,Audubon,https://commons.wikimedia.org/wiki/File:102_Blue_Jay.jpg
-turdus-migratorius,American Robin,Turdus migratorius,2,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIMigratory_Ouzel.jpg
-melanitta-deglandi,White-winged Scoter,Melanitta deglandi,2,Audubon,https://archive.org/details/birdsofameri718391871audu/page/n62/mode/1up
+junco-hyemalis,Dark-eyed Junco,Junco hyemalis,2,Audubon,https://www.audubon.org/art/birds-of-america/snow-bird
+regulus-satrapa,Golden-crowned Kinglet,Regulus satrapa,2,Audubon,https://commons.wikimedia.org/wiki/File:The_birds_of_America_-_from_drawings_made_in_the_United_States_and_their_territories_(1840)_(14750095595).jpg
 poecile-atricapillus,Black-capped Chickadee,Poecile atricapillus,2,Hines,https://commons.wikimedia.org/wiki/File:Poecile_atricapillaFJ03P05CA.JPG
+spizelloides-arborea,American Tree Sparrow,Spizelloides arborea,2,Audubon,https://commons.wikimedia.org/wiki/File:188_Tree_Sparrow.jpg
 spatula-clypeata,Northern Shoveler,Spatula clypeata,2,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVShoveller_Duck.jpg
-mareca-strepera,Gadwall,Mareca strepera,2,Gould,https://digital.lib.ku.edu/ku-gould/9907
-podilymbus-podiceps,Pied-billed Grebe,Podilymbus podiceps,1,Audubon,https://archive.org/details/birdsofamericafr07audu/page/n460/mode/1up
-falco-columbarius,Merlin,Falco columbarius,1,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIMerlin.jpg
+meleagris-gallopavo,Wild Turkey,Meleagris gallopavo,1,Audubon,https://www.audubon.org/art/birds-of-america/wild-turkey
+larus-delawarensis,Ring-billed Gull,Larus delawarensis,1,Audubon,https://commons.wikimedia.org/wiki/File:Common_American_Gull.-_Ring-billed_Gull._1._Adult._2._Young_(NYPL_b13559627-108710).tiff
+larus-marinus,Great Black-backed Gull,Larus marinus,1,Gould,https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVGreat_Black-backed_Gull.jpg
+anas-rubripes,American Black Duck,Anas rubripes,1,Audubon,https://archive.org/details/birdsofamericafr06audu/page/n322/mode/1up
 aythya-americana,Redhead,Aythya americana,1,Audubon,https://archive.org/details/birdsofamericafr06audu/page/n409/mode/1up
-branta-canadensis,Canada Goose,Branta canadensis,1,Morris,https://archive.org/details/britishgamebirds00morr/page/n253
+bombycilla-cedrorum,Cedar Waxwing,Bombycilla cedrorum,1,Audubon,https://commons.wikimedia.org/wiki/File:43_Cedar_Bird.jpg
+corvus-corax,Common Raven,Corvus corax,1,Gould,https://digital.lib.ku.edu/ku-gould/10527
+corvus-brachyrhynchos,American Crow,Corvus brachyrhynchos,1,Audubon,https://commons.wikimedia.org/wiki/File:Common_American_Crow._Male._(Black_Walnut.)_(NYPL_b13559627-108485).tiff
+melospiza-melodia,Song Sparrow,Melospiza melodia,1,Hines,https://commons.wikimedia.org/wiki/File:Melospiza_melodiaFJ03P03CA.JPG
+passerella-iliaca,Fox Sparrow,Passerella iliaca,1,Audubon,https://commons.wikimedia.org/wiki/File:The_birds_of_America_(Pl._188)_(8571225681).jpg
